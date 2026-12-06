@@ -71,8 +71,8 @@ export function Hero({ ready }: HeroProps) {
         </Container>
       </div>
 
-      <Container className="relative pb-10 pt-32 md:pb-14">
-        <div className="mb-8 flex flex-col-reverse gap-6 md:flex-row md:items-end md:justify-between">
+      <Container className="relative pb-6 pt-24 md:pb-14 md:pt-32">
+        <div className="mb-5 flex flex-col-reverse gap-4 md:mb-8 md:flex-row md:items-end md:justify-between md:gap-6">
           <p {...enter(150, 'font-mono text-[11px] uppercase tracking-[0.3em] text-sand/70')}>
             {contact.organizer} presents <span className="text-spice">—</span> {event.edition}
           </p>
@@ -81,7 +81,7 @@ export function Hero({ ready }: HeroProps) {
           </div>
         </div>
 
-        <div className="grid items-end gap-10">
+        <div className="grid items-end gap-6 md:gap-10">
           <RevealLines
             as="h1"
             play={ready}
@@ -99,22 +99,23 @@ export function Hero({ ready }: HeroProps) {
             ]}
           />
 
-          <div className="grid gap-8 border-t border-sand/15 pt-8 lg:grid-cols-12 lg:items-end">
-            <p {...enter(700, 'max-w-sm text-lg font-light leading-snug text-sand/85 md:text-xl lg:col-span-4')}>
+          <div className="grid gap-5 border-t border-sand/15 pt-5 md:gap-8 md:pt-8 lg:grid-cols-12 lg:items-end">
+            <p {...enter(700, 'max-w-sm text-base font-light leading-snug text-sand/85 sm:text-lg md:text-xl lg:col-span-4')}>
               {event.subTagline}
               <span aria-hidden className="ml-1 inline-block h-4 w-[7px] translate-y-0.5 animate-blink bg-spice" />
             </p>
             <dl {...enter(820, 'border-t border-sand/15 lg:col-span-4 lg:border-t-0')}>
               {meta.map((m) => (
-                <div key={m.k} className="flex items-baseline justify-between gap-6 border-b border-sand/15 py-2.5 last:border-b-0 lg:last:border-b-0">
+                <div key={m.k} className="flex items-baseline justify-between gap-6 border-b border-sand/15 py-2 md:py-2.5 last:border-b-0 lg:last:border-b-0">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-sand/45">{m.k}</dt>
                   <dd className="text-right text-sm text-sand">{m.v}</dd>
                 </div>
               ))}
             </dl>
-            <div {...enter(940, 'flex flex-wrap gap-3 lg:col-span-4 lg:justify-end')}>
-              <Button cta={registration.primaryCta} />
-              <Button cta={registration.tertiaryCta} variant="ghost" />
+            {/* Phones: the two CTAs share one row; from sm they size to their labels. */}
+            <div {...enter(940, 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap lg:col-span-4 lg:justify-end')}>
+              <Button cta={registration.primaryCta} fluid />
+              <Button cta={registration.tertiaryCta} variant="ghost" fluid />
             </div>
           </div>
         </div>

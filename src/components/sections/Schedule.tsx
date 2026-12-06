@@ -26,12 +26,12 @@ export function Schedule() {
           {schedule.map((day, di) => (
             <Reveal key={day.label} delay={di * 120} className="h-full">
               <HudCard className="h-full">
-                <div className="flex items-end justify-between gap-4 border-b border-amber-500/20 px-6 py-6 md:px-8">
+                <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-amber-500/20 px-6 py-6 md:px-8">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-spice">T-{String(di + 1).padStart(2, '0')}</div>
-                    <h3 className="mt-2 font-display text-3xl font-bold uppercase tracking-[0.08em] text-sand md:text-4xl">{day.label}</h3>
+                    <h3 className="mt-2 whitespace-nowrap font-display text-3xl font-bold uppercase tracking-[0.08em] text-sand md:text-4xl">{day.label}</h3>
                   </div>
-                  <span className="text-right font-mono text-[10px] uppercase tracking-[0.22em] text-sand/45">{day.date}</span>
+                  <span className="ml-auto text-right font-mono text-[10px] uppercase tracking-[0.22em] text-sand/45">{day.date}</span>
                 </div>
                 <ol className="relative px-6 py-3 md:px-8">
                   <span aria-hidden className="absolute bottom-6 left-[calc(1.5rem+4.75rem+0.5rem)] top-6 w-px bg-amber-500/15 md:left-[calc(2rem+4.75rem+0.5rem)]" />

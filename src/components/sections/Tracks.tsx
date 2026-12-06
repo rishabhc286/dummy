@@ -36,8 +36,8 @@ export function Tracks() {
           {tracks.map((t, i) => {
             const Icon = ICONS[t.icon]
             return (
-              <Reveal as="li" key={t.code} delay={i * 90}>
-                <HudCard className="flex h-full flex-col p-7 md:p-10">
+              <Reveal as="li" key={t.code} delay={i * 90} className="min-w-0">
+                <HudCard className="flex h-full flex-col p-5 sm:p-7 md:p-10">
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-sand/45">
                     <span>
                       <span className="text-spice">{t.number}</span> // {t.code}
@@ -46,11 +46,11 @@ export function Tracks() {
                       <Icon size={16} strokeWidth={1.6} />
                     </span>
                   </div>
-                  <h3 className="mt-10 flex items-start justify-between gap-4 font-display text-[clamp(1.7rem,2.6vw,2.6rem)] font-bold uppercase leading-[1.05] tracking-[0.06em] text-sand">
+                  <h3 className="mt-10 flex items-start justify-between gap-4 font-display text-[clamp(1.25rem,6.4vw,1.7rem)] font-bold uppercase leading-[1.05] tracking-[0.06em] text-sand [overflow-wrap:anywhere] md:text-[clamp(1.7rem,2.6vw,2.6rem)]">
                     {t.name}
                     <ArrowUpRight
                       aria-hidden
-                      className="mt-1 h-6 w-6 shrink-0 -rotate-45 text-spice opacity-0 transition-all duration-500 ease-out-expo group-hover/card:rotate-0 group-hover/card:opacity-100"
+                      className="mt-1 hidden h-6 w-6 shrink-0 -rotate-45 md:block text-spice opacity-0 transition-all duration-500 ease-out-expo group-hover/card:rotate-0 group-hover/card:opacity-100"
                     />
                   </h3>
                   <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400/80">{t.tagline}</p>

@@ -204,20 +204,20 @@ export function Thumper({ sceneLive }: ThumperProps) {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-obsidian)_70%,transparent)_0%,transparent_45%)]" />
 
-      <Container className="relative pt-32 md:pt-40">
+      <Container className="relative pt-24 md:pt-40">
         <Label>{copy.label}</Label>
         <RevealLines
-          className="mt-8 max-w-[12ch] font-display text-[clamp(2.4rem,5.4vw,5.6rem)] font-bold uppercase leading-[0.95] tracking-[0.06em] text-sand"
+          className="mt-5 max-w-[12ch] font-display md:mt-8 text-[clamp(2.4rem,5.4vw,5.6rem)] font-bold uppercase leading-[0.95] tracking-[0.06em] text-sand"
           lines={[copy.heading]}
         />
         <Reveal delay={150}>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-sand/70">{copy.body}</p>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-sand/70 md:mt-8 md:text-lg">{copy.body}</p>
         </Reveal>
       </Container>
 
-      <Container className="relative pb-16 pt-24 md:pb-20">
+      <Container className="relative pb-10 pt-16 md:pb-20 md:pt-24">
         <Reveal>
-          <HudCard className="grid max-w-4xl gap-6 p-5 md:grid-cols-[auto_1fr] md:gap-8 md:p-6">
+          <HudCard className="grid max-w-4xl grid-cols-[6.5rem_1fr] gap-4 p-4 md:grid-cols-[auto_1fr] md:gap-8 md:p-6">
             {/* The thumper: a piston that drops on every beat. */}
             <button
               type="button"
@@ -228,36 +228,40 @@ export function Thumper({ sceneLive }: ThumperProps) {
               onKeyDown={onKeyDown}
               onContextMenu={(e) => e.preventDefault()}
               aria-describedby="thumper-hint"
-              className="scanlines group relative flex h-32 w-full touch-none select-none flex-col items-center justify-end gap-3 overflow-hidden bg-spice pb-4 font-mono text-[12px] font-bold uppercase tracking-[0.28em] text-obsidian md:h-auto md:w-40"
+              className="scanlines group relative flex h-full min-h-28 w-full touch-none select-none flex-col items-center justify-end gap-2 overflow-hidden bg-spice pb-3 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-obsidian md:min-h-0 md:w-40 md:gap-3 md:pb-4 md:text-[12px] md:tracking-[0.28em]"
             >
               <span aria-hidden className="absolute inset-x-0 top-0 flex h-[58%] justify-center overflow-hidden">
                 <span key={beat} className="flex animate-thump flex-col items-center">
-                  <span className="h-12 w-[3px] bg-obsidian/70 md:h-16" />
-                  <span className="h-3 w-10 bg-obsidian" />
+                  <span className="h-8 w-[3px] bg-obsidian/70 md:h-16" />
+                  <span className="h-2.5 w-8 bg-obsidian md:h-3 md:w-10" />
                 </span>
               </span>
-              <span aria-hidden className="h-px w-16 bg-obsidian/40" />
+              <span aria-hidden className="h-px w-12 bg-obsidian/40 md:w-16" />
               <span className="relative">{copy.button}</span>
             </button>
 
-            <div className="flex min-w-0 flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-3 md:gap-4">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.28em] text-sand/50">
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 animate-pulse-dot bg-spice" />
-                  Seismic
+                  <span className="hidden min-[360px]:inline">Seismic</span>
                 </span>
-                <span className="tabular-nums">
+                <span className="whitespace-nowrap tabular-nums">
                   Amp <span ref={readout}>0.00</span>
                 </span>
               </div>
-              <canvas ref={canvas} aria-hidden className="h-16 w-full text-desert md:h-20" />
+              <canvas ref={canvas} aria-hidden className="h-10 w-full text-desert md:h-20" />
 
               {/* Meter: one segment per level. */}
               <div>
-                <span aria-hidden className="block h-1 bg-sand/10">
+                <span aria-hidden className="relative block h-1 bg-sand/10">
                   <span ref={fill} className="block h-full origin-left bg-desert" style={{ transform: 'scaleX(0)' }} />
+                  {/* Level boundaries — the phone stand-in for the labels below. */}
+                  {[1, 2, 3, 4].map((i) => (
+                    <span key={i} className="absolute -top-1 h-3 w-px bg-sand/25 sm:hidden" style={{ left: `${i * 20}%` }} />
+                  ))}
                 </span>
-                <ol aria-hidden className="mt-2 grid grid-cols-5 gap-2 font-mono text-[9px] uppercase tracking-[0.16em]">
+                <ol aria-hidden className="mt-2 hidden grid-cols-5 gap-2 font-mono text-[9px] uppercase tracking-[0.16em] sm:grid">
                   {copy.levels.map((l, i) => (
                     <li key={l} className={`truncate transition-colors duration-300 ${i <= stage ? (i === copy.levels.length - 1 ? 'text-spice' : 'text-sand/80') : 'text-sand/30'}`}>
                       {l}
@@ -267,7 +271,7 @@ export function Thumper({ sceneLive }: ThumperProps) {
               </div>
 
               <div className="flex flex-col gap-1.5 border-t border-sand/10 pt-3">
-                <p aria-live="polite" className={`font-display text-lg uppercase tracking-[0.06em] ${answer ? 'text-spice' : 'text-sand'}`}>
+                <p aria-live="polite" className={`font-display text-base uppercase tracking-[0.06em] md:text-lg ${answer ? 'text-spice' : 'text-sand'}`}>
                   {status}
                 </p>
                 <p id="thumper-hint" className="font-mono text-[10px] uppercase tracking-[0.2em] text-sand/45">

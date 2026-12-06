@@ -91,12 +91,12 @@ export function Nav() {
           open ? 'border-transparent bg-transparent' : scrolled ? 'border-amber-500/20 bg-obsidian/80' : 'border-amber-500/10 bg-obsidian/35'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 md:h-20 md:px-10">
-          <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-3 text-sand">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 min-[360px]:px-6 md:h-20 md:px-10">
+          <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-sand min-[360px]:gap-3">
             <LogoMark className="h-8 w-8" />
-            <span className="font-display text-[13px] font-bold tracking-[0.12em]">
+            <span className="whitespace-nowrap font-display text-[12px] font-bold tracking-[0.1em] min-[360px]:text-[13px] min-[360px]:tracking-[0.12em]">
               {event.shortName}
-              <span className="ml-1.5 font-mono text-[10px] font-medium tracking-[0.2em] text-spice">//{event.year}</span>
+              <span className="ml-1.5 hidden font-mono text-[10px] font-medium tracking-[0.2em] text-spice min-[360px]:inline">//{event.year}</span>
             </span>
           </a>
 
@@ -125,7 +125,7 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 min-[360px]:gap-3">
             <PlanetToggle />
             <a
               href={registration.navCta.href}

@@ -182,6 +182,15 @@ Panels use `obsidian` at 60–80% opacity with `backdrop-blur`. Never use pure w
 - Motion is restrained: opacity/translate reveals, blinking cursor, slow scan lines. No bouncy easing.
 - Spice orange (Atreides cyan on Caladan) is the *only* saturated color — reserve it for things the user should act on.
 
+### Phones (verified at 320 / 360 / 390 / 430 px)
+
+- No horizontal overflow at any width down to 320 px (iPhone SE). A fixed element stretching wider than the screen is a symptom: find the in-flow element that widens the page.
+- Long single words in display type are the usual culprit ("ORNITHOPTER"): track titles scale with the viewport below `md` (`clamp(1.25rem,6.4vw,1.7rem)`, `overflow-wrap:anywhere`) and grid items get `min-w-0`.
+- Hero is compacted below `md` so the fact Ticker shows on the first screen; its two CTAs share a row (`Button fluid`: full-width, tighter tracking, no arrow below `sm`; one column below 360 px).
+- Thumper console on phones: button beside the readouts (`grid-cols-[6.5rem_1fr]`), short seismograph, tick marks instead of level labels (labels from `sm`), so the dunes above stay open for the worm. Tapping works (`touch-none` on the button; pointer events).
+- Below 360 px the nav drops the `//2026` tag and tightens spacing; the Thumper header drops the "Seismic" word.
+- Hover-only affordances (track card arrows) are hidden below `md`.
+
 ## Performance Rules
 
 1. **Mobile fallback:** `useDeviceTier` detects small screens / coarse pointers / low `hardwareConcurrency` → render a reduced scene (fewer terrain segments, fewer particles, DPR capped at 1). If WebGL is unavailable or `prefers-reduced-motion` is set, render `StaticBackdrop` (CSS gradients) instead of the canvas.
