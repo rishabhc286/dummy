@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-planet="arrakis">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D0907" />
+    <script>
+      // Restore the visitor's planet before first paint (no Arrakis flash on Caladan).
+      try {
+        if (localStorage.getItem('arrakis-hack:planet') === 'caladan') document.documentElement.dataset.planet = 'caladan'
+      } catch (e) {}
+    </script>
+    <meta name="description" content="ARRAKIS HACK // 2026 — a 36-hour hackathon in the desert. He who controls the code controls the universe." />
+    <title>ARRAKIS HACK // 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

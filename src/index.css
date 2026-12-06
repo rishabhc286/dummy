@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-desert: #d99b52;
+  --color-sienna: #8c4a27;
+  --color-spice: #ff6b00;
+  --color-obsidian: #0d0907;
+  --color-ink: #120c09;
+  --color-sand: #f2e3cc;
+
+  --font-display: 'Cinzel', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-ticker: marquee 55s linear infinite;
+  --animate-spin-slow: turn 24s linear infinite;
+  --animate-thump: thump 0.42s var(--ease-out-expo);
+  --animate-scanline: scanline 1.6s linear infinite;
+  --animate-scroll-line: scroll-line 2.4s var(--ease-out-expo) infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-spice) 60%, transparent);
+    }
+    50% {
+      opacity: 0.6;
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+  @keyframes scanline {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes thump {
+    0% {
+      transform: translateY(-38%);
+    }
+    35% {
+      transform: translateY(6%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+
+/* ---------------------------------------------------------------------------------
+   Planetary themes. Arrakis is the @theme default above (unchanged). Caladan // Night
+   re-points the same tokens (and the amber/black HUD utilities) at the House Atreides
+   ocean palette, so every utility — opacity modifiers included — follows.
+   --------------------------------------------------------------------------------- */
+:root {
+  /* HUD card hover glow (amber-500 as rgb channels). */
+  --glow-rgb: 245 158 11;
+}
+[data-planet='caladan'] {
+  --color-desert: #2dd4bf; /* jade accents */
+  --color-sienna: #1b4460; /* moonlit crest */
+  --color-spice: #38bdf8; /* Atreides cyan: CTAs, active states */
+  --color-obsidian: #050c14; /* storm-indigo night */
+  --color-ink: #08131d;
+  --color-sand: #f1f5f9; /* silver-white; its opacity steps give the slate-mist body text */
+  --color-amber-500: #38bdf8; /* HUD borders */
+  --color-amber-400: #2dd4bf; /* HUD crosshairs + small accents */
+  --color-black: #060e17; /* glass panels */
+  --glow-rgb: 56 189 248;
+  color-scheme: dark;
+}
+/* Glass panels: deep oceanic slate-black at 80%. */
+[data-planet='caladan'] .hud-glass {
+  background-color: rgb(6 14 23 / 0.8);
+}
+[data-planet='caladan'] .hud-glass:hover {
+  background-color: rgb(6 14 23 / 0.86);
+}
+
+/* Ink-bleed planet transition (src/lib/inkBleed.ts): the live new page is clipped to the
+   ink polygon over a frozen snapshot of the old one; the glowing rim canvas has its own
+   view-transition-name so it stays live on top. No default cross-fades. */
+.ink-rim {
+  view-transition-name: ink-rim;
+}
+.ink-bleeding::view-transition-old(root),
+.ink-bleeding::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.ink-bleeding::view-transition-group(ink-rim),
+.ink-bleeding::view-transition-new(ink-rim) {
+  animation: none;
+}
+.ink-bleeding::view-transition-old(ink-rim) {
+  display: none;
+}
+
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    /* Anchor jumps land below the fixed nav (also when Lenis is off). */
+    scroll-padding-top: 5rem;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    @apply bg-obsidian text-sand font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-spice);
+    color: var(--color-obsidian);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-spice);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Fine film grain over everything — sells the dusty, filmic atmosphere. */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Masked line reveal: lines slide up from behind an invisible edge. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-mask > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1.1s var(--ease-out-expo);
+}
+.is-in .line-mask > span {
+  transform: translateY(0);
+}
+
+/* Tactile CTA: CRT scanlines + a sweeping bright band on hover. */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.scanlines::before,
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  z-index: -1;
+}
+.scanlines::before {
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-obsidian) 28%, transparent) 0 1px, transparent 1px 3px);
+}
+.scanlines::after {
+  background: linear-gradient(180deg, transparent 0%, rgb(255 255 255 / 0.22) 50%, transparent 100%);
+  height: 45%;
+  animation: var(--animate-scanline);
+  animation-play-state: paused;
+}
+.scanlines:hover::before,
+.scanlines:hover::after,
+.scanlines:focus-visible::before,
+.scanlines:focus-visible::after {
+  opacity: 1;
+  animation-play-state: running;
+}
