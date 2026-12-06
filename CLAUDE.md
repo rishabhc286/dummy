@@ -193,9 +193,9 @@ Panels use `obsidian` at 60–80% opacity with `backdrop-blur`. Never use pure w
 
 ## Performance Rules
 
-1. **Mobile fallback:** `useDeviceTier` detects small screens / coarse pointers / low `hardwareConcurrency` → render a reduced scene (fewer terrain segments, fewer particles, DPR capped at 1). If WebGL is unavailable or `prefers-reduced-motion` is set, render `StaticBackdrop` (CSS gradients) instead of the canvas.
+1. **Mobile fallback:** `useDeviceTier` detects small screens / coarse pointers / low `hardwareConcurrency` → render a reduced scene (half the terrain segments, half the spice/rain particles, fewer dust/plume/sand instances) — but never a lower resolution. If WebGL is unavailable or `prefers-reduced-motion` is set, render `StaticBackdrop` (CSS gradients) instead of the canvas.
 2. **Lazy loading:** three.js / R3F code lives only in `components/three/*` and is imported via `React.lazy`. Don't import `three` from section components.
-3. **DPR cap:** `dpr={[1, 1.5]}` desktop, `1` mobile.
+3. **DPR:** `dpr={[1.5, 2]}` with `antialias: true` on every tier. Rendering phones at 1× and upscaling made the ornithopter wings and worm plates jagged; save mobile budget on counts, not pixels. There is no `EffectComposer` — if post-processing is ever added, give it `multisampling={4}` or it drops the MSAA.
 4. **No per-frame allocations** in `useFrame` — reuse vectors/arrays (scratch objects via `useState(factory)` / refs).
 5. **Instancing** for repeated geometry (worm plates, teeth).
 6. **Geometry in shaders:** dune displacement and particle drift are computed on the GPU (vertex shaders) where practical.

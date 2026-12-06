@@ -342,9 +342,12 @@ export default function DesertScene({ tier }: DesertSceneProps) {
   return (
     <Canvas
       frameloop={visible ? 'always' : 'never'}
-      dpr={high ? [1, 1.5] : 1}
+      // Sharp on every screen: never below 1.5 (a 1x render upscaled onto a 3x phone is
+      // what made the wings and worm plates jagged), capped at 2. Mobile saves its budget
+      // on particle counts and terrain density instead of resolution.
+      dpr={[1.5, 2]}
       camera={{ position: [0, 6.5, 22], fov: 55, near: 0.1, far: 1500 }}
-      gl={{ antialias: high, powerPreference: 'high-performance', alpha: false }}
+      gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
       style={{ pointerEvents: 'none' }}
       aria-hidden
     >
@@ -372,7 +375,7 @@ export default function DesertScene({ tier }: DesertSceneProps) {
         <Sandworm detail="low" />
       )}
       </PlanetDriver>
-      <SpiceParticles count={high ? 1800 : 450} />
+      <SpiceParticles count={high ? 1800 : 900} />
       <Suspense fallback={null}>
         <Ornithopter />
       </Suspense>
